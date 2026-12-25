@@ -1,52 +1,36 @@
+
 import { useEffect, useState } from "react";
 import { ExpenseContext } from "./ExpenseContext";
 
 export function ExpenseProvider({ children }) {
-  const [transactions, setTransactions] = useState(() => {
-    return JSON.parse(localStorage.getItem("transactions")) || [];
+  const [categories, setCategories] = useState(() => {
+    return JSON.parse(
+      localStorage.getItem("categories") ||
+      '["غذا","حمل و نقل","قبوض","تفریح","خرید","سایر"]'
+    );
   });
 
-  const [categories, setCategories] = useState([
-    "غذا",
-    "حمل و نقل",
-    "قبوض",
-    "تفریح",
-    "خرید",
-    "سایر",
-  ]);
-
   useEffect(() => {
-    localStorage.setItem("transactions", JSON.stringify(transactions));
-  }, [transactions]);
-
-  const addTransaction = (transaction) => {
-    setTransactions((prev) => [
-      ...prev,
-      { ...transaction, id: Date.now() },
-    ]);
-  };
-
-  const deleteTransaction = (id) => {
-    setTransactions((prev) =>
-      prev.filter((item) => item.id !== id)
+    localStorage.setItem(
+      "categories",
+      JSON.stringify(categories)
     );
-  };
+  }, [categories]);
 
   const addCategory = (category) => {
-    if (category.trim() && !categories.includes(category.trim())) {
-      setCategories((prev) => [...prev, category.trim()]);
+    const newCategory = category.trim();
+
+    if (
+      newCategory &&
+      !categories.includes(newCategory)
+    ) {
+      setCategories((prev) => [...prev, newCategory]);
     }
   };
 
   return (
     <ExpenseContext.Provider
-      value={{
-        transactions,
-        categories,
-        addTransaction,
-        deleteTransaction,
-        addCategory,
-      }}
+      value={{ categories, addCategory }}
     >
       {children}
     </ExpenseContext.Provider>

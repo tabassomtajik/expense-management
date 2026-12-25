@@ -1,38 +1,234 @@
 
-@import "@fontsource/vazirmatn/400.css";
-@import "@fontsource/vazirmatn/500.css";
-@import "@fontsource/vazirmatn/700.css";
-
 * {
-  margin: 0;
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   font-family: "Vazirmatn", sans-serif;
-
-  background-color: #e4e4ff;
-  color: #131313;
-  padding: 30px;
+  background: #f4f5f8;
+  color: #252938;
+  direction: rtl;
 }
 
 button,
 input,
-select,
-textarea {
+select {
   font-family: inherit;
 }
 
-button {
-  cursor: pointer;
+.container {
+  width: min(1100px, 92%);
+  margin: 40px auto;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #777;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.summary-card,
+.transaction-form,
+.filters,
+.transaction-list,
+.chart-card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.summary-card span {
+  color: #777;
+}
+
+.summary-card h2 {
+  font-size: 20px;
+  margin-top: 12px;
+}
+
+.transaction-form,
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.transaction-form h2,
+.filters h2,
+.transaction-list h2,
+.chart-card h2 {
+  font-size: 19px;
+  margin-bottom: 5px;
 }
 
 input,
 select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
   outline: none;
 }
 
-#root {
-  min-height: 100vh;
+input:focus,
+select:focus {
+  border-color: #7774d6;
 }
 
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  cursor: pointer;
+  background: #5552bd;
+  color: white;
+  font-size: 14px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.transaction-list {
+  margin-bottom: 25px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.transaction-item p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.transaction-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.income {
+  color: #159b70;
+}
+
+.expense {
+  color: #e05252;
+}
+
+.delete-button {
+  background: #fce8e8;
+  color: #d34545;
+  padding: 7px 12px;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.category-chart {
+  margin-top: 18px;
+}
+
+.category-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.progress,
+.bar {
+  background: #eeeef4;
+  height: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #7774d6;
+  border-radius: 20px;
+}
+
+.bar-chart {
+  margin-top: 25px;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.bar-item strong {
+  font-size: 13px;
+}
+
+.income-bar,
+.expense-bar {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.income-bar {
+  background: #159b70;
+}
+
+.expense-bar {
+  background: #e05252;
+}
+
+@media (max-width: 700px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .container {
+    margin: 20px auto;
+  }
+}
